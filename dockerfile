@@ -10,6 +10,12 @@ RUN npm ci
 
 COPY . .
 
+RUN git init \
+    && git config user.email "build@localhost" \
+    && git config user.name "Docker Build" \
+    && git add -A \
+    && git commit -m "build"
+
 ENV VITE_ROUTER_TYPE=hash
 
 RUN npm run build
